@@ -63,6 +63,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Inheritance examples", "Inh
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Inheritance", "week05\Inheritance examples\Inheritance.csproj", "{0265E93C-5FA6-40B3-BC3B-F812D004B157}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Employee_demo", "week06\Employee_demo\Employee_demo.csproj", "{60091E91-D00D-4DE5-A12D-43F3BFB86FF8}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -313,6 +315,18 @@ Global
 		{0265E93C-5FA6-40B3-BC3B-F812D004B157}.Release|x64.Build.0 = Release|Any CPU
 		{0265E93C-5FA6-40B3-BC3B-F812D004B157}.Release|x86.ActiveCfg = Release|Any CPU
 		{0265E93C-5FA6-40B3-BC3B-F812D004B157}.Release|x86.Build.0 = Release|Any CPU
+		{60091E91-D00D-4DE5-A12D-43F3BFB86FF8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{60091E91-D00D-4DE5-A12D-43F3BFB86FF8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{60091E91-D00D-4DE5-A12D-43F3BFB86FF8}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{60091E91-D00D-4DE5-A12D-43F3BFB86FF8}.Debug|x64.Build.0 = Debug|Any CPU
+		{60091E91-D00D-4DE5-A12D-43F3BFB86FF8}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{60091E91-D00D-4DE5-A12D-43F3BFB86FF8}.Debug|x86.Build.0 = Debug|Any CPU
+		{60091E91-D00D-4DE5-A12D-43F3BFB86FF8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{60091E91-D00D-4DE5-A12D-43F3BFB86FF8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{60091E91-D00D-4DE5-A12D-43F3BFB86FF8}.Release|x64.ActiveCfg = Release|Any CPU
+		{60091E91-D00D-4DE5-A12D-43F3BFB86FF8}.Release|x64.Build.0 = Release|Any CPU
+		{60091E91-D00D-4DE5-A12D-43F3BFB86FF8}.Release|x86.ActiveCfg = Release|Any CPU
+		{60091E91-D00D-4DE5-A12D-43F3BFB86FF8}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -340,6 +354,7 @@ Global
 		{E37BB455-070E-42B7-A6C0-E2391320FDD8} = {F02862B3-F181-4F4C-9998-E7B60A408DE0}
 		{F10F6FA8-612D-77B8-0653-2F24D03A2541} = {1625D5AC-DA72-440B-BEAD-10EA1BC43FF6}
 		{0265E93C-5FA6-40B3-BC3B-F812D004B157} = {F10F6FA8-612D-77B8-0653-2F24D03A2541}
+		{60091E91-D00D-4DE5-A12D-43F3BFB86FF8} = {EDE0D969-8D2A-42D4-ACF6-2B8D4AD5A0C5}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {F0FE697C-A888-4331-AE3F-A57311A5E554}
