@@ -22,6 +22,4 @@ class Program
         Employee.DisplayEmployeeInfo(salaryEmployee1);
 
     }
-
-
 }
