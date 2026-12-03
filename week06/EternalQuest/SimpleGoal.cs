@@ -19,6 +19,6 @@ public class SimpleGoal : Goal
 
     public override string GetStringRepresentation()
     {
-        return $"SimpleGoal:{GetName},{GetDescription},{GetPoints},{_isComplete}";
+        return $"SimpleGoal: {base.GetDetailsString()},{_isComplete}";
     }
 }

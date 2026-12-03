@@ -20,6 +20,10 @@ public abstract class Goal
     {
         return _description;
     }
+    public void SetPoint(string point)
+    {
+        _points = point;
+    }
     public string GetPoints()
     {
         return _points;
@@ -29,7 +33,7 @@ public abstract class Goal
 
     public virtual string GetDetailsString()
     {
-        return $"[] {_ShortName},{_description},{_points}";
+        return $"[] {_ShortName} ({_description},{_points})";
     }
 
     public abstract string GetStringRepresentation();

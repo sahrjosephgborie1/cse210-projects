@@ -22,16 +22,7 @@ public class GoalManager
         Console.WriteLine("     1. Simple Goal");
         Console.WriteLine("     2. Eternal Goal");
         Console.WriteLine("     3. Checklist Goal");
-        // Console.WriteLine($"You have {_score} points.");
-        // Console.WriteLine();
-        // Console.WriteLine("Menu Options:");
-        // Console.WriteLine("     1. Create New Goal");
-        // Console.WriteLine("     2. List Goals");
-        // Console.WriteLine("     3. Save Goals");
-        // Console.WriteLine("     4. Load Goals");
-        // Console.WriteLine("     5. Record Event");
-        // Console.WriteLine("     6. Quit");
-        // Console.WriteLine("Select a choice from the menu: ");
+
     }
     public void ListGoalDetails()
     {
@@ -87,13 +78,75 @@ public class GoalManager
             // add
             _goals.Add(eternalGoal1);
         } 
+        else if (userInput == 3)
+        {
+            // create CheckList Goal   
+            Console.Write("What is the name of your Goal? ");
+            string name = Console.ReadLine();
+
+            Console.Write("What is a short description of it? ");
+            string description = Console.ReadLine();
+
+            Console.Write("What is the amount of points associated with this goal? ");
+            string points = (Console.ReadLine());
+
+            Console.Write("How many times does this goal need to be accomplished for a bonus? ");
+            int target = int.Parse(Console.ReadLine());
+
+            Console.Write("What is the bonus for accomplishing it that many times? ");
+            int bonus = int.Parse(Console.ReadLine());
+
+            ChecklistGoal checklistGoal1 = new ChecklistGoal(name, description, points, target, bonus);
+
+            // add
+            _goals.Add(checklistGoal1);
+        }
+        else
+        {
+            Console.WriteLine("Invalid input!");
+            return;
+        } 
         
+    }
+    public void RecordEvent()
+    {
+        Console.WriteLine("The goals are: ");
         
+        for (int i = 0; i < _goals.Count; i++)
+        {
+            foreach (Goal goal in _goals)
+            {
+                string goalname = goal.GetName();
+                Console.WriteLine($"{i}. {goalname}");
+            }
+        }
+
+        Console.WriteLine("Which goal did you accomplish? ");
+        int UserInput = int.Parse(Console.ReadLine());
+
+        for (int i = 0; i < _goals.Count; i++)
+        {
+            foreach (Goal goal in _goals)
+            {
+                string goalname = goal.GetName();
+                if (UserInput == i)
+                {
+                    goal.RecordEvent();
+                    string points = goal.GetPoints();
+                    int pointInt = int.Parse(points);
+                    pointInt += pointInt;
+                    string newPoints = pointInt.ToString();
+                    goal.SetPoint(newPoints);
+                    goal.IsComplete();
+                    Console.WriteLine($"Congratulations! You have earned  {newPoints} points!");
+                    Console.WriteLine($"You now have {goal.GetPoints} points.");
+                }
+            }
+        }
+
     }
     public void SaveGoals(string filename)
     {
-        
-
         using (StreamWriter outputFile = new StreamWriter(filename))
         {
             foreach (Goal g in _goals)
@@ -101,13 +154,11 @@ public class GoalManager
                 int score = _score;
                 outputFile.WriteLine($"{score}");
                 outputFile.WriteLine($"{g.GetStringRepresentation()}");
-                outputFile.WriteLine($"{g.GetDetailsString()}");
             }
         }
     }
     public void LoadGoals(string filename)
     {
-        
         string[] lines = System.IO.File.ReadAllLines(filename);
 
         foreach (string line in lines)

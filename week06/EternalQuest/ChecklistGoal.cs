@@ -33,7 +33,7 @@ public class ChecklistGoal : Goal
     }
     public override string GetDetailsString()
     {
-        return $"{base.GetDetailsString()}, Currently completed: {_amountCompleted}/{_target}.";
+        return $"[] {base.GetDetailsString()} -- Currently completed: {_amountCompleted}/{_target}.";
     }
     public override string GetStringRepresentation()
     {
