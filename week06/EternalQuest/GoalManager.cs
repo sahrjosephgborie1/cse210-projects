@@ -197,7 +197,7 @@ public class GoalManager
     public void SaveGoals(string filename)
     {
         Console.WriteLine("Saving File...");
-        ShowSpinner(5);
+        ShowSpinner(3);
 
         using (StreamWriter outputFile = new StreamWriter(filename))
         {
@@ -216,7 +216,7 @@ public class GoalManager
         string[] lines = System.IO.File.ReadAllLines(filename);
 
         Console.WriteLine("Loading File...");
-        ShowSpinner(5);
+        ShowSpinner(3);
         _goals.Clear(); 
         _score = int.Parse(lines[0]);
 
@@ -273,7 +273,6 @@ public class GoalManager
             Console.Write("\b \b");
             i = (i + 1) % animationStrings.Count;
         }
-        Console.WriteLine();
     }
 
 }
