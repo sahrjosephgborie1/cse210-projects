@@ -1,12 +1,12 @@
 public abstract class Goal
 {
-    private string _ShortName;
+    private string _shortName;
     private string _description;
     private string _points;
 
     public Goal(string name, string description, string points)
     {
-        _ShortName = name;
+        _shortName = name;
         _description = description;
         _points = points;
     }
@@ -14,7 +14,7 @@ public abstract class Goal
     // Getters
     public string GetName()
     {
-        return _ShortName;
+        return _shortName;
     }
     public string GetDescription()
     {
@@ -33,7 +33,8 @@ public abstract class Goal
 
     public virtual string GetDetailsString()
     {
-        return $"[] {_ShortName} ({_description},{_points})";
+        string checkbox = IsComplete() ? "[X]" : "[ ]";
+        return $"{checkbox} {_shortName} ({_description})";
     }
 
     public abstract string GetStringRepresentation();

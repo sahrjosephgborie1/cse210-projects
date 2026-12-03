@@ -1,0 +1,5 @@
+50
+SimpleGoal:Running, in the field|i want to loss waight|50|True
+EternalGoal:Marry|Marry in the temple, and seal.|100
+ChecklistGoal:Church|attend chuch|50|50|4|0
+SimpleGoal:Learn code|i love code|50|False

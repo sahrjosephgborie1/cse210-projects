@@ -16,6 +16,10 @@ public class ChecklistGoal : Goal
     {
         return _bonus;
     }
+    public void SetAmountCompleted(int amountCompleted)
+    {
+        _amountCompleted = amountCompleted;
+    }
     public override void RecordEvent()
     {
         _amountCompleted ++;
@@ -33,10 +37,10 @@ public class ChecklistGoal : Goal
     }
     public override string GetDetailsString()
     {
-        return $"[] {base.GetDetailsString()} -- Currently completed: {_amountCompleted}/{_target}.";
+        return $"{base.GetDetailsString()} -- Currently completed: {_amountCompleted}/{_target}.";
     }
     public override string GetStringRepresentation()
     {
-        return $"ChecklistGoal:{GetName()},{GetDescription()},{GetPoints()},{_bonus},{_target},{_amountCompleted}";
+        return $"ChecklistGoal:{GetName()}|{GetDescription()}|{GetPoints()}|{_bonus}|{_target}|{_amountCompleted}";
     }
 }

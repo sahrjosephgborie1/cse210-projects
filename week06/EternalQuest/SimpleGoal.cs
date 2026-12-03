@@ -14,11 +14,11 @@ public class SimpleGoal : Goal
 
     public override bool IsComplete()
     {
-        return true;
+        return _isComplete;
     }
 
     public override string GetStringRepresentation()
     {
-        return $"SimpleGoal: {base.GetDetailsString()},{_isComplete}";
+        return $"SimpleGoal:{base.GetName()}|{base.GetDescription()}|{base.GetPoints()}|{_isComplete}";
     }
 }
