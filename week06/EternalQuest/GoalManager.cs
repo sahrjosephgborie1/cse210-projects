@@ -197,37 +197,7 @@ public class GoalManager
     public void SaveGoals(string filename)
     {
         Console.WriteLine("Saving File...");
-        List<string> animationStrings = new List<string>();
-        animationStrings.Add("|");
-        animationStrings.Add("/");
-        animationStrings.Add("-");
-        animationStrings.Add("\\");
-        animationStrings.Add("|");
-        animationStrings.Add("/");
-        animationStrings.Add("-");
-        animationStrings.Add("\\");
-
-        DateTime startTime = DateTime.Now;
-        DateTime endTime = startTime.AddSeconds(5);
-
-        int i = 0;
-
-        while (DateTime.Now < endTime)
-        {
-
-            string s = animationStrings[i];
-            Console.Write(s);
-            Thread.Sleep(250);
-            Console.Write("\b \b");
-
-            i++;
-
-            if (i >= animationStrings.Count)
-            {
-                i = 0;
-            }
-        }
-        Console.WriteLine();
+        ShowSpinner(5);
 
         using (StreamWriter outputFile = new StreamWriter(filename))
         {
@@ -246,38 +216,7 @@ public class GoalManager
         string[] lines = System.IO.File.ReadAllLines(filename);
 
         Console.WriteLine("Loading File...");
-        List<string> animationStrings = new List<string>();
-        animationStrings.Add("|");
-        animationStrings.Add("/");
-        animationStrings.Add("-");
-        animationStrings.Add("\\");
-        animationStrings.Add("|");
-        animationStrings.Add("/");
-        animationStrings.Add("-");
-        animationStrings.Add("\\");
-
-        DateTime startTime = DateTime.Now;
-        DateTime endTime = startTime.AddSeconds(5);
-
-        int x = 0;
-
-        while (DateTime.Now < endTime)
-        {
-
-            string s = animationStrings[x];
-            Console.Write(s);
-            Thread.Sleep(250);
-            Console.Write("\b \b");
-
-            x++;
-
-            if (x >= animationStrings.Count)
-            {
-                x = 0;
-            }
-        }
-        Console.WriteLine();
-
+        ShowSpinner(5);
         _goals.Clear(); 
         _score = int.Parse(lines[0]);
 
@@ -321,4 +260,20 @@ public class GoalManager
 
         Console.WriteLine("Done!");
     }
+    private void ShowSpinner(int seconds)
+    {
+        List<string> animationStrings = new List<string> { "|", "/", "-", "\\", "|", "/", "-", "\\" };
+        DateTime endTime = DateTime.Now.AddSeconds(seconds);
+        int i = 0;
+
+        while (DateTime.Now < endTime)
+        {
+            Console.Write(animationStrings[i]);
+            Thread.Sleep(250);
+            Console.Write("\b \b");
+            i = (i + 1) % animationStrings.Count;
+        }
+        Console.WriteLine();
+    }
+
 }
