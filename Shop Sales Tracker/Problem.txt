@@ -1,0 +1,48 @@
+* How much they sold
+* How much profit they made
+* What has finish for stock
+
+What the program does:
+1. Add product(name, buying price, selling price, quantity in stock)
+2. Sell Product(reduce stock, calculate profit)
+3. Show low stock when product is almost finish 
+3. Show daily report: total sales, total profit, what don finish
+
+Classes{
+    Product() ( base classs
+        name, productId, buyingPrice, sellingPrice, quentity, 
+        
+        method(
+            GetProfit() = (sellingPrice - buyingPrice) * quantitySold 
+            
+        )
+        
+    )
+    PerishableProduct() ( overide
+        ExperingDate
+    )
+    NonPerishableProduct() ( Override
+        ShelfLifeInMonths
+    )
+    Sale() (
+        product, quantitySold, date, 
+
+        method(
+            GetTotal()
+        )
+    )
+    Shop() (
+        list  of Products
+
+        methods(
+            AddProduct()
+            SellProduct()
+            GetLowStock()
+        )
+        DisplayAllProducts()
+    )
+    Report(
+        take list of sales, calculates total sales + totaln profit
+    )
+}
+
