@@ -101,10 +101,34 @@ public class Shop
         Console.WriteLine("--- Low Stock ---");
         foreach (Product p in low)
         {
-            Console.WriteLine($"{p.GetName()} remain {p.GetQuantity()}");
+            Console.WriteLine($"{p.GetName()} remain: {p.GetQuantity()}");
         }
 
         Console.WriteLine($"DateTime: {dateTime}");
+    }
+
+    public void SaveDailyReport(string filename)
+    {
+        // string filename = "SchoolDatabase";
+        Console.WriteLine("Saving File...");
+        
+
+        using (StreamWriter outputfile = new StreamWriter(filename))
+        {
+
+            foreach (Sale sale in _sales)
+            {
+                outputfile.WriteLine($"{sale.GetSaveString()}");
+                // outputfile.WriteLine($"");
+            }
+            List<Product> low = GetLowStock(5);
+            Console.WriteLine("--- Low Stock ---");
+            foreach (Product p in low)
+            {
+                outputfile.WriteLine($"{p.GetName()} | remain: {p.GetQuantity()}");
+            }
+        }
+        Console.WriteLine("Done!");
     }
 
 }

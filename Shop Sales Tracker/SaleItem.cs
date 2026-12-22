@@ -25,4 +25,8 @@ public class SaleItem
     {
         return _quantitySold;
     }
+    public string GetSaveString()
+    {
+        return $"{_product}|{_quantitySold}";
+    }
 }

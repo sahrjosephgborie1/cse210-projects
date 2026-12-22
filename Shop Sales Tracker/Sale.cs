@@ -11,6 +11,20 @@ public class Sale
         // _dateTime = new DateTime(); 
         _dateTime = DateTime.Now;
     }
+    public string GetSaveString()
+    {
+        string result = "";
+
+        foreach (SaleItem saleItem in _saleItems)
+        {
+            result += $"{saleItem.GetSaveString()}";
+        }
+        return result;
+    }
+    public List<SaleItem> LisOfSaveSaleItems()
+    {
+        return _saleItems;
+    }
     public void AddSaleItem(SaleItem saleItem)
     {
         _saleItems.Add(saleItem);
