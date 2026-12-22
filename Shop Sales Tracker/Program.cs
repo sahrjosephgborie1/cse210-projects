@@ -56,8 +56,11 @@ class Program
             else if (userOption == 5)
             {
                 // file name is wll be saved in date format
-                
-                
+                Console.Write("File Name: ");
+
+                string fileName = Console.ReadLine();
+
+                shop.SaveDailyReport(fileName);                
             }
         }
     }
