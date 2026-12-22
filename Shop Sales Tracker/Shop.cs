@@ -115,14 +115,22 @@ public class Shop
 
         using (StreamWriter outputfile = new StreamWriter(filename))
         {
+            // print the date time of the report
+            DateTime dateTime;
+            dateTime = DateTime.Now;
 
+            outputfile.WriteLine(dateTime);
+
+            // print the report
             foreach (Sale sale in _sales)
             {
                 outputfile.WriteLine($"{sale.GetSaveString()}");
                 // outputfile.WriteLine($"");
             }
+
+            outputfile.WriteLine();
             List<Product> low = GetLowStock(5);
-            Console.WriteLine("--- Low Stock ---");
+            outputfile.WriteLine("--- Low Stock ---");
             foreach (Product p in low)
             {
                 outputfile.WriteLine($"{p.GetName()} | remain: {p.GetQuantity()}");

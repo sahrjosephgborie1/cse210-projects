@@ -26,12 +26,13 @@ class Program
             Console.WriteLine("     2. Sell Product");
             Console.WriteLine("     3. View Low Stock");
             Console.WriteLine("     4. Daily Report");
-            Console.WriteLine("     5. Exit");
+            Console.WriteLine("     5. Save Report");
+            Console.WriteLine("     6. Exit");
             Console.Write("Choose Option: ");
 
             int userOption = int.Parse(Console.ReadLine());
 
-            if (userOption == 5)
+            if (userOption == 6)
             {
                 Console.WriteLine("Exiting...Done");
                 break;
@@ -50,6 +51,12 @@ class Program
                 int quantity = int.Parse(Console.ReadLine());
 
                 shop.SellProduct(productId, quantity);
+                
+            }
+            else if (userOption == 5)
+            {
+                // file name is wll be saved in date format
+                
                 
             }
         }
