@@ -16,6 +16,7 @@ class Program
         shop.AddProduct(perishableProduct1);
 
         NonPerishableProduct nonPerishableProduct1 = new NonPerishableProduct("Maggie Cube - Star Maggie(box)", "Sl-103", 95, 120, 50, "38 month before expering date");
+        shop.AddProduct(nonPerishableProduct1);
 
         // menu loop
         while (true)
@@ -44,23 +45,39 @@ class Program
                 Console.WriteLine();
                 Console.Write("Wattin you wan buy: (Enter productID eg- Sl-101): ");
 
-                string productId = Console.ReadLine().TrimStart().ToLower();
+                string productId = Console.ReadLine().ToLower();
                 
                 Console.Write("Quantity: (How many eg- 1 or 2): ");
 
                 int quantity = int.Parse(Console.ReadLine());
-
+  
+                
                 shop.SellProduct(productId, quantity);
                 
             }
-            else if (userOption == 5)
+            else if (userOption == 3)
             {
-                // file name is wll be saved in date format
-                Console.Write("File Name: ");
+                List<Product> low = shop.GetLowStock(5);
+                int countLowListAmount = low.Count;
 
-                string fileName = Console.ReadLine();
+                if (countLowListAmount > 0)
+                {
+                    int count = 0;
+                    foreach (Product p in low)
+                    {
+                        count ++;
+                        Console.WriteLine($"{count}. {p.GetName()} Quantity: {p.GetQuantity()}");                       
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("No low stock");
+                }
 
-                shop.SaveDailyReport(fileName);                
+            }
+            else if (userOption == 4)
+            {
+                shop.ShowDailyReport();
             }
         }
     }

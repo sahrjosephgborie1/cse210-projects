@@ -41,6 +41,9 @@ public class Shop
                     SaleItem saleItem = new SaleItem(product, quantity);
                     Sale sale = new Sale();
                     sale.AddSaleItem(saleItem);
+
+                    // sale
+                    _sales.Add(sale);
                 }
             }
         }
@@ -94,14 +97,18 @@ public class Shop
 
         Console.WriteLine("=== DAILY REPORT ===");
         Console.WriteLine("Number of Sales: " + _sales.Count);
-        Console.WriteLine("Total Sale " + totalSales);
-        Console.WriteLine("Total Profit: " + totalProfit);
+        Console.WriteLine("Total Sale Nle" + totalSales);
+        Console.WriteLine("Total Profit: Nle" + totalProfit);
 
         List<Product> low = GetLowStock(5);
         Console.WriteLine("--- Low Stock ---");
+
+        int count = 0;
         foreach (Product p in low)
         {
             Console.WriteLine($"{p.GetName()} remain: {p.GetQuantity()}");
+            count ++;
+            Console.WriteLine($"{count}. {p.GetName()} remain {p.GetQuantity()}");
         }
 
         Console.WriteLine($"DateTime: {dateTime}");
