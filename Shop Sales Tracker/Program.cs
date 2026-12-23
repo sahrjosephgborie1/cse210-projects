@@ -53,6 +53,7 @@ class Program
   
                 
                 shop.SellProduct(productId, quantity);
+                Console.WriteLine();
                 
             }
             else if (userOption == 3)
@@ -79,6 +80,14 @@ class Program
             {
                 shop.ShowDailyReport();
             }
+            else if (userOption == 5)
+            {
+                string fileName = $"{DateTime.Now:dd MMM, yyyy HH-mm-ss}.txt".ToLower();
+
+                shop.SaveDailyReport(fileName);
+                
+            }
+            
         }
     }
 }

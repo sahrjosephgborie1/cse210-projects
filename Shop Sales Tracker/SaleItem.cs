@@ -27,6 +27,6 @@ public class SaleItem
     }
     public string GetSaveString()
     {
-        return $"{_product}|{_quantitySold}";
+        return $"{_product.GetName()}|{_product.GetProductId()}|{_product.GetBuyingPrice()}|{_product.GetSellingPrice()}|{_product.GetQuantity()}|{_quantitySold}";
     }
 }

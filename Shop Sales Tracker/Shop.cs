@@ -95,6 +95,7 @@ public class Shop
             totalProfit += sale.GetProfit();
         }
 
+        Console.WriteLine();
         Console.WriteLine("=== DAILY REPORT ===");
         Console.WriteLine("Number of Sales: " + _sales.Count);
         Console.WriteLine("Total Sale Nle" + totalSales);
@@ -137,10 +138,10 @@ public class Shop
 
             outputfile.WriteLine();
             List<Product> low = GetLowStock(5);
-            outputfile.WriteLine("--- Low Stock ---");
+            outputfile.WriteLine("Low Stock");
             foreach (Product p in low)
             {
-                outputfile.WriteLine($"{p.GetName()} | remain: {p.GetQuantity()}");
+                outputfile.WriteLine($"{p.GetName()} | {p.GetQuantity()}");
             }
         }
         Console.WriteLine("Done!");
